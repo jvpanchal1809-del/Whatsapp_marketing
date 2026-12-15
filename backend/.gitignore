@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.*
+!.env.example
+!.env*.example
+
+# Logs & temp
+logs/
+*.log
+temp/
+tmp/
+*.tmp
+
+# WhatsApp Web Baileys session storage (auto-generated device auth & sync keys)
+sessions/
+backend/sessions/
+**/sessions/

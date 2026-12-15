@@ -1,0 +1,25 @@
+{
+  "name": "whatsapp-marketing-suite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WhatsApp & Email Marketing Business Suite - Production Ready",
+  "scripts": {
+    "install:backend": "npm install --prefix backend",
+    "install:frontend": "npm install --prefix frontend",
+    "install:all": "npm run install:backend && npm run install:frontend",
+    "build:frontend": "npm run build --prefix frontend",
+    "build": "npm run build:frontend",
+    "start": "node backend/src/server.js",
+    "start:prod": "node backend/src/server.js",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev": "npm run dev:backend",
+    "provision:super-admin": "npm run provision:super-admin --prefix backend",
+    "test": "npm test --prefix backend",
+    "pm2:start": "pm2 start ecosystem.config.js",
+    "pm2:stop": "pm2 stop ecosystem.config.js",
+    "pm2:restart": "pm2 restart ecosystem.config.js",
+    "pm2:logs": "pm2 logs whatsapp-marketing-server",
+    "pm2:status": "pm2 status"
+  }
+}

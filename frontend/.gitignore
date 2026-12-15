@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Production build outputs
+dist/
+dist-ssr/
+.vite/
+
+
+# Logs & temp
+*.log
+temp/
+tmp/
+*.tmp

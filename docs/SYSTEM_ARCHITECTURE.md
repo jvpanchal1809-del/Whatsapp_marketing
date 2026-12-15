@@ -1,0 +1,10 @@
+# System Architecture
+
+## Architectural Style
+The Gitakshmi Marketing Automation Platform is structured as a modular monolith in Node.js (Express 5 + Mongoose/MongoDB) paired with a React + Vite frontend (`frontend/src`) and a durable MongoDB-backed cron/lease worker (`backend/src/cron/campaignWorker.js`).
+
+## Core Subsystems
+- **Frontend (`frontend/src`):** React 18 SPA bundled via Vite/Rolldown into `frontend/dist`. Key workspaces include Contacts + Dynamic Segments (`App.jsx`, `SegmentsTab.jsx`), Campaign Management 2.0 (`CampaignScreens.jsx`, `RescheduleCampaignModal.jsx`), Template Studio 2.0 (`TemplatesPage.jsx`, `OutsourcedHtmlStudio.jsx`), Deliverability Center (`DeliverabilityCenter.jsx`), Automation Builder (`AutomationBuilderPage.jsx`), A/B Testing (`AbTestingPage.jsx`), Unified Reply Inbox (`UnifiedReplyInboxPage.jsx`), Forms & Landing Pages (`FormsPagesStudio.jsx`), Enterprise Reports (`ReportsAnalyticsPage.jsx`), Gyanvi AI Studio (`GyanviAiStudio.jsx`), and Ops & Security (`AdminOpsPage.jsx`).
+- **API Layer (`backend/src/routes/*`):** Authenticated routes under `/api/v1/*` protected by JWT (`authenticate`), role checks (`authorizeRoles`), tenant isolation (`requireCompany`), CSRF origin checks (`verifyClientOrigin`), and sliding-window rate limiters (`rateLimitMiddleware.js`). Public ingestion & tracking run under `/api/public/*`.
+- **Execution & Background Worker (`campaignWorker.js`):** Atomically leases pending `CampaignBatch` chunks (`findOneAndUpdate`), enforces quiet hours and per-day frequency caps, runs transient retry queues (`processTransientRetries`), executes due `WorkflowExecution` steps (`processDueWorkflowExecutions`), and syncs IMAP replies/bounces/OOO messages (`syncImapRepliesAndBounces`).
+- **Integrations:** Nodemailer SMTP transport (`emailService.js`, `smtpProviderService.js`), WACM/WhatsApp Dispatcher (`whatsappDispatcher.js`), signed CRM webhooks (`webhookEngineService.js`), and local/self-hosted Gyanvi AI Core (`gyanviAiService.js`).

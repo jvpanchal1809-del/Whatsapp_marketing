@@ -1,0 +1,5 @@
+{
+  "watch": ["src/"],
+  "ignore": ["sessions/*", "sessions/**", "node_modules/*", "test/*"],
+  "ext": "js,json"
+}

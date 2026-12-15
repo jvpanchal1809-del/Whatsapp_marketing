@@ -1,0 +1,64 @@
+# Dependency directories
+node_modules/
+**/node_modules/
+
+# Production build outputs
+dist/
+dist-ssr/
+build/
+out/
+.vite/
+*.local
+
+# Environment variables & secrets (keep credentials safe)
+.env
+.env.*
+**/.env
+**/.env.*
+backend/.env
+frontend/.env
+!.env.example
+!.env*.example
+!**/.env.example
+!**/.env*.example
+
+# Temporary files & caches
+temp/
+tmp/
+*.tmp
+*.temp
+.cache/
+.eslintcache
+.parcel-cache
+
+# Log files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Operating System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# WhatsApp Web Baileys session storage (auto-generated device auth & sync keys)
+sessions/
+backend/sessions/
+**/sessions/
+
+# Editor & IDE directories (optional overrides)
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+node_modules/ 
+.env 

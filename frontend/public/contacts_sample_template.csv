@@ -1,0 +1,5 @@
+Name,Phone,Email,Group,Consent status,Consent source
+Nitesh Baldaniya,+919998543416,nitesh@example.com,VIP Customers,OPTED_IN,Website Signup
+Rahul Sharma,+919876543210,rahul@example.com,VIP Customers,OPTED_IN,Store Purchase
+Pooja Patel,+919825012345,pooja@example.com,New Inquiries,OPTED_IN,Exhibition Form
+Amit Shah,+919712345678,amit@example.com,VIP Customers,OPTED_IN,Referral Program
